@@ -64,3 +64,50 @@ class Homework(Work):
 
     def __str__(self):
         return f"[Домашка] {super().__str__()} | опоздание: {self.days_late} дн."
+
+class Project(Work):
+    def __init__(self, student, title, score, on_time):
+        super().__init__(student, title, score)
+        self.on_time = on_time
+
+    def final_score(self):
+        bonus = 10 if self.on_time else 0
+        return min(100, self.score + bonus)
+
+    def to_dict(self):
+        return{**super().to_dict(), "on_time": self.on_time}
+
+    def __str__(self):
+        status = "вовремя" if self.on_time else "с опозданим"
+        return f"[Проект] {super().__str__()} | сдан {status}"
+
+CLASSES = {"Test": Test, "Homework": Homework, "Project": Project}
+    def input_text(prompt):
+        while True:
+            text = input(prompt).strip()
+            if text:
+                return text
+            print("Поле не может быть пустым.")
+
+    def input_score():
+        while True:
+            try:
+                value = float(input("Балл (0-100):").replace(",", "."))
+                if 0 <= value <= 100:
+                    return value
+                print("Балл должен быть от 0 до 100")
+            except ValueError:
+                print("Пожалуйста, введите число.")
+
+    def input_days():
+        while True:
+            try:
+                days = int(input("Дней опоздания:"))
+            except ValueError:
+                print("Пожалуйста, введите целое число.")
+                continue
+            if days >= 0:
+                return days
+            print("Дни опоздания не могут быть отрицательнымию")
+
+    
